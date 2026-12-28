@@ -4,6 +4,14 @@ Supplementary tables for the paper's results section.
 
 ## UBC-OCEAN — pooled 5-fold confusion matrices (N = 513)
 
+Table 1 reports mean balanced accuracy across five folds (66.63% for the visual baseline and
+67.56% for GRAFT). The paper also reports a mean macro-F1 of 68.29% for GRAFT.
+
+The matrices below pool predictions across all five folds. Computing balanced accuracy from
+the pooled counts gives 66.68% for the baseline and 67.63% for GRAFT. The values differ
+because pooling weights each fold by the number of examples it contains for each class,
+while the fold average gives each fold equal weight.
+
 | Truth | n | Baseline: CC | EC | HGSC | LGSC | MC | GRAFT: CC | EC | HGSC | LGSC | MC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | CC | 94 | **70** | 8 | 14 | 0 | 2 | **70** | 7 | 16 | 0 | 1 |

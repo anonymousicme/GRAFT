@@ -1,8 +1,6 @@
 # Ablation and sensitivity studies
 
-Every variant in a table shares the
-same folds/splits, seeds and Stage-1 (visual baseline) model, so the rows of one table are directly
-comparable.
+The component ablation tables include the Stage-1 visual baselines from Table 1 of the paper for reference.
 
 Hyperparameter symbols follow the paper: α (centroid anchoring, Eq. 1), λ (prior weight in
 p_joint, Eq. 2), m (candidate classes kept by PGSM), γ (boundary distance decay), β (homophily
@@ -17,7 +15,7 @@ weight in A_total), ω (visual weight in z_final), K (learned regions), k_sp (sp
 | Variant | BAcc |
 |---|---|
 | **GRAFT (full) — run reported in the paper (Table 1)** | **67.56** |
-| Visual baseline — matched ablation run | 67.39 |
+| Visual baseline (Table 1) | 66.63 |
 | w/o zero-centering | 64.74 |
 | w/o PGSM | 65.29 |
 | w/o CBR | 66.21 |
@@ -44,12 +42,13 @@ the second term. All rows share the same Stage-1 model per fold.
 
 ## 3. Osteosarcoma — component ablation
 
-Official split, test accuracy (%) on n = 177 images, mean over 6 seeds
+Test accuracy (%) on the 177 images in the official test split.
+Except for the Table 1 baseline, the rows report the mean over six seeds
 (3407, 42, 123, 7, 2024, 31337).
 
 | Variant | Acc |
 |---|---|
-| Visual baseline | 94.26 |
+| Visual baseline (Table 1) | 93.79 |
 | Baseline trained 30 more epochs (no knowledge) | 93.41 |
 | GRAFT + all paper components (zero-centering, α, PGSM, UGKF, ω-fusion) | 94.92 |
 | ↳ w/o zero-centering | 93.60 |
@@ -58,7 +57,7 @@ Official split, test accuracy (%) on n = 177 images, mean over 6 seeds
 | ↳ w/o UGKF uncertainty gate | 93.03 |
 | ↳ w/o visual fusion (ω) | 93.31 |
 | ↳ w/o semantic (CBR) edges | 93.88 |
-| ↳ w/o cross-attention | 93.97 |]
+| ↳ w/o cross-attention | 93.97 |
 | ↳ wrong-organ (lymphoma) ontology | 93.03 |
 
 ## 4. Osteosarcoma — sensitivity of fixed constants
